@@ -1,5 +1,10 @@
 import /init.variant.${ro.boot.cmv}.rc
 
+# hybris: mount_all is not used, so nothing sets ro.crypto.state; without
+# it nvram_daemon stops at Pre_Ready instead of Ready.
+on fs
+    setprop ro.crypto.state unencrypted
+
 on boot
     # Enable KSM
     write /sys/kernel/mm/ksm/pages_to_scan 100
