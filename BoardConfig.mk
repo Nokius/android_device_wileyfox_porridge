@@ -43,3 +43,8 @@ TARGET_TAP_TO_WAKE_NODE := /sys/devices/soc/soc:touch/enable_gesture
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 
 BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy
+
+# droidmedia: MtkOmxVdec rejects output nBufferCountActual above its own
+# default (min + 3), so the codec buffer queue may report at most 3 min
+# undequeued buffers (droidmedia porridge-sfos-5 branch).
+DROIDMEDIA_CODEC_MAX_ACQUIRED_BUFFERS := 3
